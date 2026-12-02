@@ -53,6 +53,12 @@ a { color: inherit; }
 .nav-links { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { text-decoration: none; font-size: 15px; color: rgba(255, 255, 255, 0.78); }
 .nav-links a:hover { color: var(--gold); }
+.nav-toggle {
+  display: none;
+  width: 44px; height: 40px; padding: 9px 11px;
+  background: none; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; cursor: pointer;
+}
+.nav-toggle span { display: block; height: 2px; margin: 4px 0; background: var(--white); border-radius: 2px; }
 
 .hero-grid {
   position: relative;
@@ -281,7 +287,16 @@ pre.code .hl { background: rgba(233, 185, 73, 0.16); box-shadow: inset 3px 0 0 v
   .section { padding: 72px 0; }
 }
 @media (max-width: 720px) {
-  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute; top: 76px; left: 24px; right: 24px; z-index: 10;
+    flex-direction: column; gap: 0; padding: 8px;
+    background: var(--green-900); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 12px 14px; font-size: 16px; }
   .stats { grid-template-columns: 1fr; gap: 12px; }
   .lead { font-size: 16px; }
   .feature, .code-card { padding: 20px; }

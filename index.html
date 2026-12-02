@@ -16,7 +16,10 @@
     <img class="hero-bg" src="assets/img/contour.svg" alt="" aria-hidden="true">
     <nav class="nav container" aria-label="주요 메뉴">
       <a class="brand" href="#top">서재연 <span>Portfolio</span></a>
-      <ul class="nav-links">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
         <li><a href="#about">소개</a></li>
         <li><a href="#work">하는 일</a></li>
         <li><a href="#projects">프로젝트</a></li>
@@ -271,5 +274,21 @@
     <div class="container">© 2026 서재연 · GitHub Pages로 만든 포트폴리오</div>
   </footer>
 
+  <script>
+    // 모바일에서 메뉴 버튼(☰)을 누르면 메뉴를 열고 닫기
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    });
+    // 메뉴 항목을 누르면 메뉴 닫기
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', '메뉴 열기');
+    }));
+  </script>
 </body>
 </html>
