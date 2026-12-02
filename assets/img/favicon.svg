@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 녹색 바탕에 금색 등고선 (사이트 배경과 같은 느낌) -->
+  <rect width="64" height="64" rx="14" fill="#0b3f3a"/>
+  <g fill="none" stroke="#e9b949" stroke-width="4" stroke-linecap="round">
+    <path d="M32 14c10 0 18 7.5 18 17.5S42 50 32 50 14 42 14 32.5 22 14 32 14z"/>
+    <path d="M32 25c4.5 0 8 3 8 7s-3.5 7-8 7-8-3-8-7 3.5-7 8-7z"/>
+  </g>
+</svg>
